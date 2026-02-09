@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>HELIOGRID — Presale</title>
+<style>
+:root{
+ --bg:#050915; --txt:#F3F6FF; --muted:#B8C3E6;
+ --gold:#FFCC4D; --blue:#2D7CFF; --blue2:#1B4DBA;
+ --line:rgba(255,255,255,.14); --shadow:0 24px 80px rgba(0,0,0,.65);
+ --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+ --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.55 var(--sans);color:var(--txt);background:var(--bg)}
+.bg{position:fixed;inset:0;z-index:-2;background:
+ radial-gradient(1000px 600px at 18% 12%, rgba(45,124,255,.22), transparent 55%),
+ radial-gradient(900px 520px at 86% 10%, rgba(255,204,77,.16), transparent 55%),
+ linear-gradient(180deg,#050915 0%, #050915 40%, #040712 100%);}
+.grid{position:fixed;inset:0;z-index:-1;opacity:.16;pointer-events:none;
+ background-image:linear-gradient(to right, rgba(255,255,255,.08) 1px, transparent 1px),
+ linear-gradient(to bottom, rgba(255,255,255,.08) 1px, transparent 1px);
+ background-size:64px 64px;mask-image:radial-gradient(780px 460px at 50% 18%, #000, transparent 70%);}
+.topbar{text-align:center;font-weight:900;font-size:12px;padding:10px 14px;background:rgba(0,0,0,.55);border-bottom:1px solid rgba(255,255,255,.12);}
+.topbar b{color:var(--gold)}
+.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(5,9,21,.72);border-bottom:1px solid rgba(255,255,255,.10);}
+.navin{max-width:1200px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.brand{display:flex;align-items:center;gap:12px;font-weight:1000;letter-spacing:.6px}
+.brand img{width:26px;height:26px}
+.links{display:flex;gap:18px;color:rgba(255,255,255,.82);font-weight:850}
+.links a{opacity:.88;color:inherit;text-decoration:none}
+.links a:hover{opacity:1}
+.actions{display:flex;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.16);
+background:rgba(255,255,255,.06);color:var(--txt);font-weight:950;cursor:pointer;white-space:nowrap;text-decoration:none}
+.btn.gold{background:linear-gradient(180deg,#FFD978 0%,#FFB100 100%);border-color:rgba(255,204,77,.40);color:#1A1408;box-shadow:0 14px 46px rgba(255,177,0,.16);}
+.btn.blue{background:linear-gradient(180deg,#2D7CFF 0%,#1B4DBA 100%);border-color:rgba(45,124,255,.40);}
+.wrap{max-width:1200px;margin:0 auto;padding:26px 18px 80px}
+.hero{position:relative;border-radius:26px;overflow:hidden;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.12);background:#0A0F24;}
+.hero::before{content:"";position:absolute;inset:0;background:
+ linear-gradient(90deg, rgba(6,10,22,.92) 0%, rgba(6,10,22,.70) 36%, rgba(6,10,22,.35) 65%, rgba(6,10,22,.72) 100%),
+ url("assets/hero.png"); background-size:cover;background-position:center;filter:saturate(1.05) contrast(1.05);}
+.hero::after{content:"";position:absolute;inset:0;background:
+ radial-gradient(900px 480px at 22% 32%, rgba(45,124,255,.18), transparent 60%),
+ radial-gradient(700px 420px at 72% 26%, rgba(255,204,77,.14), transparent 60%);pointer-events:none;}
+.heroin{position:relative;padding:34px;display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:center;}
+@media(max-width:980px){.heroin{grid-template-columns:1fr;padding:22px}.links{display:none}}
+h1{margin:0 0 8px;font-size:44px;line-height:1.05;letter-spacing:-.8px}
+.sub{font-size:18px;font-weight:900;color:rgba(255,255,255,.92)}
+.bullets{margin:16px 0 0;padding-left:18px;color:rgba(255,255,255,.86);font-weight:850}
+.bullets li{margin:7px 0}
+.ctaRow{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.mini{margin-top:14px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;background:rgba(0,0,0,.26);
+ border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:10px 12px}
+.mini b{color:var(--gold)}
+.card{background:rgba(6,10,22,.62);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:16px;
+ box-shadow:0 16px 55px rgba(0,0,0,.45);backdrop-filter:blur(10px)}
+.card h3{margin:0 0 10px;font-size:16px}
+.row{display:flex;justify-content:space-between;gap:10px;color:rgba(255,255,255,.86);font-weight:900}
+.row b{color:var(--txt)}
+.price{font-size:34px;font-weight:1100}
+.small{font-size:12px;font-weight:850;color:rgba(255,255,255,.74)}
+.chartbox{margin-top:12px;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.10);background:rgba(0,0,0,.28)}
+canvas{width:100%;height:150px;display:block}
+.tokenleft{margin-top:10px;background:rgba(0,0,0,.26);border:1px solid rgba(255,255,255,.12);
+ padding:10px 12px;border-radius:14px;font-weight:950}
+.inputs{display:grid;gap:10px;margin-top:12px}
+input{width:100%;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);
+ color:var(--txt);font-weight:950;outline:none}
+.logos{display:flex;gap:26px;align-items:center;justify-content:center;padding:16px;opacity:.92;flex-wrap:wrap;
+ border-top:1px solid rgba(255,255,255,.10);background:rgba(0,0,0,.22)}
+.badge{display:flex;align-items:center;gap:10px;font-weight:1000;letter-spacing:.3px;color:rgba(255,255,255,.92)}
+.badge i{width:18px;height:18px;border-radius:6px;background:linear-gradient(180deg,#2D7CFF,#1B4DBA);display:inline-block}
+.section{margin-top:22px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:980px){.grid3{grid-template-columns:1fr}}
+.tile{border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05)}
+.tile img{width:100%;height:160px;object-fit:cover;display:block;filter:saturate(1.06) contrast(1.02)}
+.tile .t{padding:12px 14px}
+.tile .t b{display:block;font-size:16px}
+.tile .t span{display:block;margin-top:6px;color:rgba(255,255,255,.78);font-weight:850;font-size:13px}
+.footer{margin-top:28px;text-align:center;color:rgba(255,255,255,.60);font-size:12px;font-weight:850}
+</style>
+</head>
+<body>
+<div class="bg"></div><div class="grid"></div>
+<div class="topbar"><b>PHASE 2 LIVE</b> — Buy Now Before Price Increase!</div>
+
+<div class="nav">
+  <div class="navin">
+    <div class="brand"><img src="assets/logo.svg" alt="logo"><span>HELIOGRID</span></div>
+    <div class="links">
+      <a href="#home">Home</a><a href="#ecosystem">Ecosystem</a><a href="#tokenomics">Tokenomics</a><a href="#live">Live Data</a><a href="#faq">FAQ</a><a href="whitepaper.html">Whitepaper</a>
+    </div>
+    <div class="actions">
+      <a class="btn" href="dashboard.html">Login</a>
+      <a class="btn gold" href="#buy">Join Presale</a>
+    </div>
+  </div>
+</div>
+
+<div class="wrap" id="home">
+  <div class="hero">
+    <div class="heroin">
+      <div>
+        <h1>Powering the Future of Compute</h1>
+        <div class="sub">Access & Pay with <span style="color:var(--gold)">$HLG</span> Token</div>
+        <ul class="bullets">
+          <li>Decentralized Compute Infrastructure</li>
+          <li>Green Energy Powered (Europe)</li>
+          <li>Simple All‑in Packages (no chaos)</li>
+        </ul>
+        <div class="ctaRow">
+          <a class="btn gold" href="#buy">Buy $HLG Now</a>
+          <a class="btn blue" href="whitepaper.html">Whitepaper</a>
+        </div>
+        <div class="mini">
+          <span><b>Phase 2 Price:</b> $0.04</span>
+          <span>Next: <b>$0.06</b></span>
+          <span class="small">(+400% curve target across presale)</span>
+        </div>
+      </div>
+
+      <div class="card" id="buy">
+        <h3>Presale Phase 2</h3>
+        <div class="row"><span>Current Price</span><b class="price">$0.040</b></div>
+        <div class="row small"><span>Next Price</span><b>$0.06</b></div>
+
+        <div class="chartbox"><canvas id="c" width="780" height="300"></canvas></div>
+
+        <div class="tokenleft">Tokens Left: <span style="color:var(--gold)">12,000,000</span></div>
+
+        <div class="inputs">
+          <input id="amt" type="number" min="10" step="10" placeholder="Amount (USDC)">
+          <input id="out" disabled value="Estimated HLG —">
+        </div>
+
+        <div class="ctaRow" style="margin-top:12px">
+          <button class="btn gold" onclick="buy()">Buy Now</button>
+          <a class="btn blue" href="whitepaper.html">Whitepaper</a>
+        </div>
+        <div class="small" style="margin-top:10px">Utility token. No guaranteed returns.</div>
+      </div>
+    </div>
+
+    <div class="logos">
+      <div class="badge"><i></i>CoinGecko</div>
+      <div class="badge"><i></i>CoinMarketCap</div>
+      <div class="badge"><i></i>Exchange Listings</div>
+    </div>
+  </div>
+
+  <div class="section" id="ecosystem">
+    <div class="grid3">
+      <div class="tile">
+        <img src="assets/solar.png" alt="solar">
+        <div class="t"><b>Solar Farms in Europe</b><span>Trackers • high output • transparent telemetry</span></div>
+      </div>
+      <div class="tile">
+        <img src="assets/racks.png" alt="racks">
+        <div class="t"><b>High‑Tech Data Containers</b><span>GPU racks • security • scalable deployment</span></div>
+      </div>
+      <div class="tile">
+        <img src="assets/hero.png" alt="crypto">
+        <div class="t"><b>Powered by Crypto Payments</b><span>$HLG as access + payment + credits</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">© <span id="y"></span> HELIOGRID • Europe</div>
+</div>
+
+<script>
+document.getElementById('y').textContent=new Date().getFullYear();
+function draw(){
+ const canvas=document.getElementById('c'); const ctx=canvas.getContext('2d');
+ const w=canvas.width,h=canvas.height; ctx.clearRect(0,0,w,h);
+ ctx.fillStyle='rgba(0,0,0,.18)'; ctx.fillRect(0,0,w,h);
+ ctx.globalAlpha=.20; ctx.strokeStyle='white'; ctx.lineWidth=1;
+ for(let x=0;x<=w;x+=120){ ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,h); ctx.stroke(); }
+ for(let y=0;y<=h;y+=60){ ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(w,y); ctx.stroke(); }
+ ctx.globalAlpha=1;
+ const pts=[];
+ for(let i=0;i<9;i++){
+   const t=i/8; const yy= 0.92 - (0.80*Math.pow(t,1.35));
+   pts.push({x: 60 + t*(w-120), y: 40 + yy*(h-90)});
+ }
+ const grad=ctx.createLinearGradient(0,0,w,0);
+ grad.addColorStop(0,'#2D7CFF'); grad.addColorStop(1,'#FFCC4D');
+ ctx.lineWidth=4; ctx.strokeStyle=grad;
+ ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y);
+ for(let i=1;i<pts.length;i++) ctx.lineTo(pts[i].x, pts[i].y);
+ ctx.stroke();
+ const last=pts[pts.length-1];
+ ctx.fillStyle='#FFCC4D';
+ ctx.beginPath(); ctx.moveTo(last.x+8,last.y); ctx.lineTo(last.x-18,last.y-12); ctx.lineTo(last.x-14,last.y+14); ctx.closePath(); ctx.fill();
+ ctx.font='22px var(--mono)'; ctx.fillStyle='rgba(255,255,255,.85)';
+ ctx.fillText('$0.025', 22, h-18);
+ ctx.fillStyle='#FFCC4D'; ctx.fillText('$0.125', w-128, 34);
+}
+draw();
+function calc(){
+ const v=Number(document.getElementById('amt').value||0);
+ document.getElementById('out').value = v ? ('Estimated HLG: ' + Math.floor(v/0.040).toLocaleString('en-US')) : 'Estimated HLG —';
+}
+document.getElementById('amt').addEventListener('input', calc);
+function buy(){
+ const v=Number(document.getElementById('amt').value||0);
+ if(v<10) return alert('Min 10 USDC (demo).');
+ if(v>50000) return alert('Max 50,000 USDC per buyer (demo).');
+ alert('Demo UI. Next: wallet + USDC presale contract on Base.');
+}
+</script>
+</body>
+</html>

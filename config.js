@@ -1,0 +1,1 @@
+window.HELIOGRID_SOLAR_ENDPOINT="./demo_solar.json";
